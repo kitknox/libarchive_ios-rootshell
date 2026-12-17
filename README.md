@@ -20,14 +20,14 @@ and embed a compatible ios_system product.
 
 ## Swift Package Manager
 
-Add this repository with an exact dependency on `0.1.2`, then link the
+Add this repository with an exact dependency on `0.1.3`, then link the
 `libarchive_ios` product. The package downloads the public
 `libarchive_ios.xcframework.zip` release asset.
 
 ```swift
 .package(
     url: "https://github.com/kitknox/libarchive_ios-rootshell.git",
-    exact: "0.1.2"
+    exact: "0.1.3"
 )
 ```
 
@@ -39,8 +39,8 @@ pinned revisions, build ios_system and xz_ios, and then build libarchive_ios:
 ```bash
 git -C ../libarchive checkout v3.8.11
 git -C ../xz checkout v5.7.1alpha
-git -C ../xz_ios checkout v0.1.0
-git -C ../ios_system checkout v0.1.2
+git -C ../xz_ios checkout v0.1.1
+git -C ../ios_system checkout v0.1.4
 cd ../ios_system
 xcrun swift run --package-path xcfs build ios_system
 cd ../xz_ios
@@ -57,7 +57,7 @@ ignored `.build` directory.
 Release maintainers publish a clean, audited build with:
 
 ```bash
-./scripts/release-rootshell.sh v0.1.2
+./scripts/release-rootshell.sh vMAJOR.MINOR.PATCH
 ```
 
 The release script uses detached worktrees at the pinned source revisions, so
