@@ -21,6 +21,10 @@
 
 #include "ios_error.h"
 
+// Tool options belong to the invoking shell, not the host process.
+extern char *ios_getenv(const char *name);
+#define getenv ios_getenv
+
 // Thread-local longjmp buffer for intercepting exit() calls
 extern __thread jmp_buf libarchive_ios_exit_jmpbuf;
 extern __thread int libarchive_ios_exit_status;

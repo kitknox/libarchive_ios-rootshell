@@ -15,9 +15,9 @@ xz_repo="${XZ_SOURCE_DIR:-$sibling_root/xz}"
 xz_ios_repo="${XZ_IOS_SOURCE_DIR:-$sibling_root/xz_ios}"
 ios_system_repo="${IOS_SYSTEM_SOURCE_DIR:-$sibling_root/ios_system}"
 libarchive_revision="03036ffa409a2aa1c5bbad35be2202641a040fda"
-xz_revision="cdae0df31e4c2dfb1e885941cd1998e5a2b6e39d"
-xz_ios_revision="v0.1.1"
-ios_system_revision="v0.1.4"
+xz_revision="4ff438ec456af147cd881dc2e168c7d555ef5b51"
+xz_ios_revision="v0.1.2"
+ios_system_revision="v0.1.5"
 temp_root=""
 
 cleanup() {
