@@ -95,6 +95,10 @@ extern int libarchive_ios_read_data_into_fd(struct archive *, int);
 #define archive_write_open_filename libarchive_ios_write_open_filename
 #define archive_read_data_into_fd libarchive_ios_read_data_into_fd
 
+// The core builds its version text in an unguarded static on first use.
+extern const char *libarchive_ios_version_details(void);
+#define archive_version_details libarchive_ios_version_details
+
 // iOS reset function declarations (defined in patched tool sources)
 extern void cpio_cmdline_ios_reset(void);
 

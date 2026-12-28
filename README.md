@@ -5,7 +5,7 @@ as a public Swift binary package. It preserves the source and behavior already
 used by rootshell; it is not an automatically updated mirror of upstream
 libarchive.
 
-- Upstream base: [`libarchive/libarchive@v3.8.11`](https://github.com/libarchive/libarchive/releases/tag/v3.8.11) (`03036ffa`)
+- Upstream base: [`libarchive/libarchive@v3.8.12`](https://github.com/libarchive/libarchive/releases/tag/v3.8.12) (`68acf70c`)
 - Binary product and module: `libarchive_ios`
 - C entry points: `tar_main`, `cpio_main`, `bsdcat_main`, and `unzip_main`
 - Commands: `tar`, `bsdtar`, `cpio`, `bsdcpio`, `bsdcat`, `unzip`, and `bsdunzip`
@@ -20,14 +20,14 @@ and embed a compatible ios_system product.
 
 ## Swift Package Manager
 
-Add this repository with an exact dependency on `0.1.4`, then link the
+Add this repository with an exact dependency on `0.1.5`, then link the
 `libarchive_ios` product. The package downloads the public
 `libarchive_ios.xcframework.zip` release asset.
 
 ```swift
 .package(
     url: "https://github.com/kitknox/libarchive_ios-rootshell.git",
-    exact: "0.1.4"
+    exact: "0.1.5"
 )
 ```
 
@@ -37,10 +37,10 @@ Check out libarchive, xz, xz_ios, and ios_system beside this repository at the
 pinned revisions, build ios_system and xz_ios, and then build libarchive_ios:
 
 ```bash
-git -C ../libarchive checkout v3.8.11
+git -C ../libarchive checkout v3.8.12
 git -C ../xz checkout v5.8.5
-git -C ../xz_ios checkout v0.1.2
-git -C ../ios_system checkout v0.1.5
+git -C ../xz_ios checkout v0.1.3
+git -C ../ios_system checkout v0.1.9
 cd ../ios_system
 xcrun swift run --package-path xcfs build ios_system
 cd ../xz_ios
@@ -51,8 +51,9 @@ xcrun swift run --package-path xcfs build
 
 `LIBARCHIVE_SOURCE_DIR`, `XZ_SOURCE_DIR`, `XZ_IOS_SOURCE_DIR`, and
 `IOS_SYSTEM_SOURCE_DIR` can point at other checkouts of the same pinned
-revisions. Generated frameworks, archives, and release notes remain under the
-ignored `.build` directory.
+revisions. The build applies `patches/` to its own copy of the libarchive
+source, never to the checkout. Generated frameworks, archives, and release
+notes remain under the ignored `.build` directory.
 
 Release maintainers publish a clean, audited build with:
 

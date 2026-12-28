@@ -146,13 +146,16 @@ func findIosSystemFramework(for platform: PlatformConfig) -> String? {
 let sourceRoot = FileManager.default.currentDirectoryPath
 let siblingRoot = URL(fileURLWithPath: sourceRoot).deletingLastPathComponent()
 
-/// Path to the upstream libarchive source checkout (for CMake build + headers)
-let libarchiveSourcePath: String = {
+/// Path to the upstream libarchive source checkout (copied and patched before building)
+let libarchiveUpstreamPath: String = {
     return ProcessInfo.processInfo.environment["LIBARCHIVE_SOURCE_DIR"]
         ?? siblingRoot
         .appendingPathComponent("libarchive")
         .path
 }()
+
+/// Patched copy of the upstream source (for CMake build + headers)
+let libarchiveSourcePath = "\(sourceRoot)/.build/libarchive_src"
 
 /// Path to the upstream xz source checkout (for liblzma headers)
 let xzSourcePath: String = {
@@ -425,7 +428,7 @@ func createFrameworkBundle(
             <key>CFBundlePackageType</key>
             <string>FMWK</string>
             <key>CFBundleShortVersionString</key>
-            <string>3.8.11</string>
+            <string>3.8.12</string>
             <key>CFBundleSupportedPlatforms</key>
             <array>
                 <string>\(platform.supportedPlatformKey)</string>
@@ -494,6 +497,15 @@ let buildDir = "\(sourceRoot)/.build"
 let frameworkName = "libarchive_ios"
 
 try sh("mkdir -p \(buildDir)")
+
+// The upstream checkout is never modified. rsync restores patched files, so a
+// rebuild always patches pristine source; a patch that stops applying fails here.
+print("Preparing patched libarchive source...")
+try sh("rsync -a --exclude .git \(libarchiveUpstreamPath)/ \(libarchiveSourcePath)/")
+for patch in try FileManager.default.contentsOfDirectory(atPath: "\(sourceRoot)/patches").sorted()
+where patch.hasSuffix(".patch") {
+    try sh("patch -p1 -N -F0 -d \(libarchiveSourcePath) -i \(sourceRoot)/patches/\(patch)")
+}
 
 var frameworkPaths = [String]()
 
@@ -619,9 +631,9 @@ let releaseNotes = """
 
     ## Build Info
 
-    - libarchive version: 3.8.11
+    - libarchive version: 3.8.12
     - Tools: bsdtar, bsdcat, bsdcpio, bsdunzip
-    - libarchive built from upstream source via CMake
+    - libarchive built via CMake from upstream source plus patches/
     - Tool sources patched for __thread + ios_system integration
 
     """

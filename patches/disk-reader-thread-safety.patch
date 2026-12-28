@@ -1,0 +1,12 @@
+Two sessions creating archives raced on these pointers.
+--- a/libarchive/archive_read_disk_posix.c
++++ b/libarchive/archive_read_disk_posix.c
+@@ -2566,7 +2566,7 @@
+ static int
+ tree_current_is_symblic_link_target(struct tree *t)
+ {
+-	static const struct stat *lst, *st;
++	const struct stat *lst, *st;
+ 
+ 	lst = tree_current_lstat(t);
+ 	st = tree_current_stat(t);

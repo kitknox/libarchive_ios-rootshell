@@ -2,6 +2,7 @@
 // and the session-stream replacements declared in libarchive_ios_setup.h.
 
 #include <errno.h>
+#include <pthread.h>
 #include <setjmp.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -12,6 +13,22 @@
 
 __thread jmp_buf libarchive_ios_exit_jmpbuf;
 __thread int libarchive_ios_exit_status;
+
+static pthread_once_t version_once = PTHREAD_ONCE_INIT;
+static const char *version_details;
+
+static void
+version_init(void)
+{
+	version_details = archive_version_details();
+}
+
+const char *
+libarchive_ios_version_details(void)
+{
+	pthread_once(&version_once, version_init);
+	return (version_details);
+}
 
 // The core maps a NULL/"" archive name and fd 1 to the process's fds 0 and 1.
 // These use the session's streams, which ios_popen backs with fd-less FILEs.
