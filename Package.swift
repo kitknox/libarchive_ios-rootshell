@@ -14,8 +14,8 @@ let package = Package(
     targets: [
         .binaryTarget(
             name: "libarchive_ios",
-            url: "https://github.com/kitknox/libarchive_ios-rootshell/releases/download/v0.1.4/libarchive_ios.xcframework.zip",
-            checksum: "d01ce321f08e696a03d788ff1511f4b77ccdb4362ef467adc7072e1aa506f08c"
+            url: "https://github.com/kitknox/libarchive_ios-rootshell/releases/download/v0.1.5/libarchive_ios.xcframework.zip",
+            checksum: "c74218c1d205e677b882e8970eecc13c053be826f532676c8f0fa55567ab468d"
         ),
     ]
 )
